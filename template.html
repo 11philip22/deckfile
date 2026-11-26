@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>deckfile</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23C2310A%22/%3E%3Crect x=%2210.5%22 y=%227.5%22 width=%2215%22 height=%2210%22 rx=%221%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3Crect x=%226.5%22 y=%2212.5%22 width=%2218%22 height=%2212%22 rx=%221%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%224%22 fill=%22%23F97316%22/%3E%3Crect x=%2210.5%22 y=%227.5%22 width=%2215%22 height=%2210%22 rx=%221%22 fill=%22%23fff%22 opacity=%22.55%22/%3E%3Crect x=%226.5%22 y=%2212.5%22 width=%2218%22 height=%2212%22 rx=%221%22 fill=%22%23fff%22/%3E%3C/svg%3E">
 <!--
   Built with deckfile: https://github.com/roaldnefs/deckfile
   One self-contained file. The only network requests are for the Google Fonts below; every font stack
   falls back to a generic family, so the deck also works offline from file://.
-  Fonts (all SIL Open Font License 1.1): Geist, Geist Mono.
+  Font (SIL Open Font License 1.1): JetBrains Mono.
 
   <style data-deck="engine"> and <script data-deck="engine"> hold the engine. Don't edit them; update them with
   `npx github:roaldnefs/deckfile update <this file>`. <style data-deck="theme"> is the theme and yours to change:
@@ -29,7 +29,7 @@
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style data-deck="engine">
 /*! deckfile v0.5.0 · engine styles · MIT License · https://github.com/roaldnefs/deckfile
   What the engine needs to place, show and print slides. The look of the slides is the theme's. */
@@ -82,22 +82,22 @@ html.editing #deck-controls{display:none}
 }
 </style>
 <style data-deck="theme">
-/* deckfile default theme: paper-white slides set flush left on a grid, hairlines instead of boxes, one accent colour;
-   near-black .dark slides for emphasis.
+/* deckfile default theme: near-black slides, monospaced type, fine borders and an orange accent;
+   .dark slides use a raised dark surface for emphasis.
    Brand it by changing the tokens in :root; anything bigger goes in your deck's own <style> after this block.
    See "Theming" in the README. */
 /* tokens (the part to change per brand) */
 :root{
-  --primary:#111110; --black:#0C0C0B;
-  --grey:#66665F; --light:#EDECE6; --white:#F7F6F2; --action:#C2310A; --action-dark:#FF6A3D;
-  --ink:var(--primary); --muted:var(--grey); --accent:var(--action); --panel:var(--light); --paper:var(--white);
-  /* lines on light slides, derived from --primary */
-  --line:rgba(17,17,16,.16);
+  --primary:#C8C6BC; --black:#070705;
+  --grey:#A19F94; --light:#0D0D0A; --white:#E8E6DC; --action:#F97316; --action-dark:#F97316;
+  --ink:var(--primary); --muted:var(--grey); --accent:var(--action); --panel:var(--light); --paper:var(--black);
+  /* fine borders, matching the blog */
+  --line:#2E2E26;
   /* OFL fonts only, the same on every platform; fallbacks are generic CSS families, never named system fonts */
-  --font-display:"Geist",system-ui,sans-serif;
-  --font-body:"Geist",system-ui,sans-serif;
-  --font-mono:"Geist Mono",ui-monospace,monospace;
-  /* logo slots: url("data:image/svg+xml,…") or none. --logo/--icon sit on light slides,
+  --font-display:"JetBrains Mono",ui-monospace,monospace;
+  --font-body:"JetBrains Mono",ui-monospace,monospace;
+  --font-mono:"JetBrains Mono",ui-monospace,monospace;
+  /* logo slots: url("data:image/svg+xml,…") or none. --logo/--icon sit on standard slides,
      --logo-dark/--icon-dark on .dark slides. --watermark is an optional large mark. */
   --logo:none; --icon:none; --logo-dark:none; --icon-dark:none;
   --watermark:none; --watermark-dark:none;
@@ -127,8 +127,7 @@ html,body{background:var(--black)}
 .slide.title::after,.slide.closing::after{width:48px;height:48px;background-image:var(--icon)}
 .slide>*{position:relative;z-index:1}
 /* dark emphasis slides */
-.slide.dark{--ink:var(--white);--muted:rgba(247,246,242,.62);--accent:var(--action-dark);
-  --line:rgba(247,246,242,.2);--panel:rgba(247,246,242,.07);--paper:var(--black)}
+.slide.dark{--ink:var(--white);--accent:var(--action-dark);--panel:#161612;--paper:var(--light)}
 .slide.dark::before{background-image:var(--watermark-dark)}
 .slide.dark::after{background-image:var(--logo-dark)}
 .slide.dark.title::after,.slide.dark.closing::after{background-image:var(--icon-dark)}
@@ -138,19 +137,19 @@ html,body{background:var(--black)}
 .counter{right:120px;color:var(--muted)}
 
 /* type */
-h1{font:600 144px/.98 var(--font-display);letter-spacing:-.045em;margin:0 0 40px}
-h2{font:600 76px/1.04 var(--font-display);letter-spacing:-.035em;max-width:1400px;margin:0 0 36px}
+h1{color:var(--white);font:700 120px/1.05 var(--font-display);letter-spacing:0;margin:0 0 40px}
+h2{color:var(--white);font:700 64px/1.15 var(--font-display);letter-spacing:0;max-width:1400px;margin:0 0 36px}
 /* a label over a column, with a rule under it */
 h3{font:500 22px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
   margin:0 0 28px;padding-bottom:18px;border-bottom:1px solid var(--line)}
 p{margin:0 0 .7em}
 .sub{font:400 40px/1.3 var(--font-body);letter-spacing:-.015em;color:var(--muted);max-width:1240px;margin:0 0 40px}
 h2+.sub{margin-top:-12px}
-.title h1{font-size:232px;margin-left:-.04em}
+.title h1{font-size:160px;margin-left:0}
 .title .sub{color:var(--ink);max-width:1100px}
 .byline{font:500 22px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:24px 0 0}
-.divider h1{font-size:232px;margin:0 0 0 -.04em}
-.closing h1{font-size:120px}
+.divider h1{font-size:160px;margin:0}
+.closing h1{font-size:100px}
 ul,ol{margin:0;padding:0 0 0 1.1em}
 li{margin:0 0 .5em;padding-left:.3em}
 /* plain lines between rules; a rule belongs to its line, so it fades in with a build */
@@ -167,7 +166,7 @@ code{font:400 .88em var(--font-mono);letter-spacing:0}
 a{color:inherit}
 
 /* components */
-.btn{display:inline-block;align-self:flex-start;padding:24px 32px;border:2px solid var(--ink);border-radius:2px;
+.btn{display:inline-block;align-self:flex-start;padding:24px 32px;border:2px solid var(--ink);border-radius:0;
   font:500 26px/1 var(--font-body);letter-spacing:-.01em;color:var(--ink);text-decoration:none}
 .btn::after{content:"\00a0\00a0→"}
 .btn.action{border-color:var(--accent);background:var(--accent);color:var(--paper)}
@@ -177,20 +176,20 @@ a{color:inherit}
 .stat .n{font:600 136px/1 var(--font-display);letter-spacing:-.05em;font-variant-numeric:tabular-nums;display:block;margin-bottom:20px}
 .stat .cap{font:500 22px/1.3 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-.term{background:var(--panel);border-radius:4px;padding:40px 44px;
+.term{background:var(--panel);border:1px solid var(--line);padding:40px 44px;
   font:400 26px/1.6 var(--font-mono);letter-spacing:0;color:var(--ink);white-space:pre;overflow:hidden}
 .term .b{color:var(--accent)}
 .term .d{color:var(--muted)}
 .term .w{font-weight:600}
 /* a screenshot or drawing in a thin frame */
-.window{border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgba(0,0,0,.3)}
+.window{overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .window>*{display:block;width:100%;height:auto}
 /* separate borders belong to the cells, so a row's line fades in with its build */
 .keys{font-size:32px;line-height:1.3;border-collapse:separate;border-spacing:0;width:100%}
 .keys td{padding:24px 24px 24px 0;border-top:1px solid var(--line)}
 .keys tr:last-child td{border-bottom:1px solid var(--line)}
 .keys td:first-child{width:320px}
-kbd{display:inline-block;min-width:1.3em;padding:9px 12px;border:1.5px solid var(--ink);border-radius:4px;
+kbd{display:inline-block;min-width:1.3em;padding:9px 12px;border:1.5px solid var(--ink);border-radius:0;
   font:500 .72em/1 var(--font-body);letter-spacing:0;text-align:center;margin-right:8px}
 
 /* print: the title card without its entrance */
@@ -307,7 +306,7 @@ kbd{display:inline-block;min-width:1.3em;padding:9px 12px;border:1.5px solid var
   <div class="cols" style="grid-template-columns:repeat(3,1fr)">
     <div>
       <h3>On the section</h3>
-      <p><code>title</code> opens the deck<br><code>divider</code> starts a part<br><code>closing</code> ends it<br><code>dark</code> turns any of them dark</p>
+      <p><code>title</code> opens the deck<br><code>divider</code> starts a part<br><code>closing</code> ends it<br><code>dark</code> adds emphasis</p>
     </div>
     <div>
       <h3>Blocks</h3>
@@ -391,11 +390,11 @@ kbd{display:inline-block;min-width:1.3em;padding:9px 12px;border:1.5px solid var
     <div>
       <h3>Theme block</h3>
       <div class="term">:root{
-  --primary:<span class="b">#111110</span>;
-  --white:<span class="b">#F7F6F2</span>;
-  --action:<span class="b">#C2310A</span>;
-  --font-display:<span class="b">"Geist"</span>,…;
-  --font-mono:<span class="b">"Geist Mono"</span>,…;
+  --primary:<span class="b">#C8C6BC</span>;
+  --black:<span class="b">#070705</span>;
+  --action:<span class="b">#F97316</span>;
+  --font-display:<span class="b">"JetBrains Mono"</span>,…;
+  --font-mono:<span class="b">"JetBrains Mono"</span>,…;
   --logo:<span class="b">none</span>;
 }</div>
     </div>

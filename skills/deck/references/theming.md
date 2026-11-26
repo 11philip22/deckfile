@@ -8,27 +8,24 @@ CSS under `/* deck-specific */`. The `data-deck="engine"` blocks are never edite
 
 | Token | Role | Default |
 |---|---|---|
-| `--primary` | Text colour on light slides | `#111110` |
-| `--black` | Background of `.dark` slides and the page around the stage | `#0C0C0B` |
-| `--grey` | Muted text on light slides | `#66665F` |
-| `--light` | Panel background (terminal panels) on light slides | `#EDECE6` |
-| `--white` | Slide background, and text on `.dark` slides | `#F7F6F2` |
-| `--action` | Accent: kickers, agenda numbers, prompts, the filled button | `#C2310A` |
-| `--action-dark` | Accent on `.dark` slides, a lighter tint of `--action` | `#FF6A3D` |
-| `--line` | Hairlines on light slides | `--primary` at 16 % alpha |
-| `--font-display` / `--font-body` / `--font-mono` | Font stacks | Geist / Geist / Geist Mono |
-| `--logo` / `--icon` | Logo on light slides (bottom-left) / icon on title and closing | `none` |
+| `--primary` | Text colour on standard slides | `#C8C6BC` |
+| `--black` | Standard slide and surrounding background | `#070705` |
+| `--grey` | Muted text | `#A19F94` |
+| `--light` | Panel background, and `.dark` slide background | `#0D0D0A` |
+| `--white` | Heading colour and text on `.dark` slides | `#E8E6DC` |
+| `--action` | Accent: kickers, agenda numbers, prompts, the filled button | `#F97316` |
+| `--action-dark` | Accent on `.dark` slides | `#F97316` |
+| `--line` | Fine borders | `#2E2E26` |
+| `--font-display` / `--font-body` / `--font-mono` | Font stacks | JetBrains Mono |
+| `--logo` / `--icon` | Logo on standard slides (bottom-left) / icon on title and closing | `none` |
 | `--logo-dark` / `--icon-dark` | The same, on `.dark` slides | `none` |
 | `--watermark` / `--watermark-dark` | Optional large low-contrast mark, bottom-right | `none` |
 
 `--ink`, `--muted`, `--accent`, `--panel` and `--paper` are derived from the tokens above
 and re-pointed by `.dark`; don't set them in `:root`.
 
-When you change `--primary`, update `--line` to match: it is the rgb of `--primary`
-at 16 % alpha.
-
-Check contrast: `--action` and `--grey` on `--white`, and `--action-dark` on
-`--black`, all need to stay readable (aim for WCAG AA, 4.5:1 for body text). The
+Check contrast: `--action` and `--grey` on `--black`, and `--action-dark` on
+`--light`, all need to stay readable (aim for WCAG AA, 4.5:1 for body text). The
 filled button sets the slide's background colour on the accent, so check that pair too.
 
 ## Fonts
@@ -48,7 +45,7 @@ The deck must still look acceptable offline, when only the fallback renders.
 ## Logos
 
 Logos are inline SVG data-URIs in CSS variables, so the deck stays a single
-file. Supply a dark version for light slides and a white version for `.dark` ones.
+file. Supply versions that contrast with the standard and `.dark` slide backgrounds.
 Use the full lock-up for `--logo` (fits 240×48) and the square mark for `--icon`
 (48×48).
 
@@ -67,7 +64,7 @@ Larger logos (above 10 KB) can stay as files next to the deck:
 
 ## Favicon
 
-The `<link rel="icon">` is a tiny inline SVG: two stacked white slides on a vermilion tile. To match your accent, change the `fill` of the first `rect` (`%23` = `#`), or point it at a file next to the deck.
+The `<link rel="icon">` is a tiny inline SVG: two stacked white slides on an orange tile. To match your accent, change the `fill` of the first `rect` (`%23` = `#`), or point it at a file next to the deck.
 
 ## Skins
 

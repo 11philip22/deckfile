@@ -15,10 +15,10 @@ logo sits in the bottom-left corner.
 
 | Class | Use | Notes |
 |---|---|---|
-| `slide` | Standard content slide, dark text on paper white | Always present |
+| `slide` | Standard content slide, light text on near-black | Always present |
 | `slide title` | Opening card | Very large heading on the bottom margin, icon instead of logo; each time it is shown, the text rises in. Often combined with `dark` |
 | `slide divider` | Section break | Very large heading on the bottom margin; `.kicker` holds the section number. Usually combined with `dark` |
-| `slide dark` | Dark emphasis slide | Near-black; re-points `--ink`, `--muted`, `--accent`, `--line` and so on to light-on-dark |
+| `slide dark` | Dark emphasis slide | A raised dark surface with brighter text |
 | `slide closing` | Final card | Large heading, icon instead of logo |
 
 Attributes:
