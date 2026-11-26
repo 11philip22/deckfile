@@ -1,0 +1,3 @@
+interface:
+  display_name: "Deckfile"
+  short_description: "Create self-contained HTML presentation decks"

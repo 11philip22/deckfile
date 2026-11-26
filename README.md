@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://roaldnefs.github.io/deckfile/"><b>See the live demo</b></a> ·
   <a href="template.html">Template</a> ·
-  <a href="skills/deck">Claude Code skill</a>
+  <a href="skills/deck">Agent skill</a>
 </p>
 
 <br>
@@ -40,7 +40,7 @@
   <a href="#editing-and-suggesting">Editing</a> ·
   <a href="#theming">Theming</a> ·
   <a href="#updating-the-engine">Updating</a> ·
-  <a href="#with-claude-code">Claude Code</a> ·
+  <a href="#with-codex-or-claude-code">Codex / Claude Code</a> ·
   <a href="#limits">Limits</a>
 </p>
 
@@ -62,7 +62,7 @@
     </td>
     <td width="25%" valign="top">
       <h3>Agent-ready</h3>
-      Collect suggestions on the slides and copy them as one prompt for a coding agent, or have the Claude Code skill write the deck from a brief.
+      Collect suggestions on the slides and copy them as one prompt for a coding agent, or have the deck skill write it from a brief.
     </td>
   </tr>
 </table>
@@ -290,18 +290,14 @@ video while its slide is shown:
 </script>
 ```
 
-## With Claude Code
+## With Codex or Claude Code
 
-This repository is also a Claude Code plugin with a `deck` skill. The skill
-writes a deck from a brief: an outline first, then the slides, speaker notes
-and a self-check.
+The `deck` skill writes a deck from a brief, with slides, speaker notes and a
+self-check. Install it for your coding agent with:
 
+```sh
+npx skills add 11philip22/deckfile
 ```
-/plugin marketplace add roaldnefs/deckfile
-/plugin install deckfile@deckfile
-```
-
-Or copy or symlink [`skills/deck`](skills/deck) into `~/.claude/skills/`.
 
 ## Limits
 
